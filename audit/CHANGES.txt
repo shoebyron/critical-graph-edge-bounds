@@ -1,0 +1,18 @@
+Changes to the earlier arguments and calculations
+14 December 2026
+
+Five colors
+  Corrected the loss inequality and introduced a residual degree estimate.
+  Reduced three degree selections to two with control of exceptional edges.
+  Kept the old quartic only as an arithmetic test.
+
+Six colors
+  Credited the public binary rectangle identity and dimension count.
+  Distinguished the restriction to selected rows from the full rank bound.
+  Used a symmetric cubic term and tracked the finite errors through the
+  conversion from ordered pairs to edges. Kept the integer data unchanged.
+
+Verification and scope
+  Added standard-library Python checks of the finite calculations.
+  Separated the conditional switching and harmonic-vector results from
+  the main proofs. Stated which edges the harmonic estimate counts.

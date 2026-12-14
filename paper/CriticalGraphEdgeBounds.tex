@@ -1,0 +1,582 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{xcolor,url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Edge bounds for five- and six-critical graphs from deletion colorings},pdfauthor={Excession},pdfsubject={Upper bounds for critical graphs and Erdos problem 917(ii)}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\coef}{\frac{9880500001}{30000000000}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\begin{document}
+\title[Critical graphs and deletion colorings]{Edge bounds for five- and six-critical graphs from deletion colorings}
+\author{}
+\address{Excession}
+\urladdr{https://exsn.org}
+\date{December 2026}
+\thanks{Excession. The verification programs and certificate are described in Section~\ref{status}.}
+\subjclass[2020]{Primary 05C35, 05C15}
+\keywords{Erd\H{o}s problem 917, critical graph, chromatic number, edge density, deletion coloring, flag algebra}
+\begin{abstract}
+Erd\H{o}s asked whether the maximum number of edges in an $n$-vertex six-critical graph is $(1/4+o(1))n^2$. We give the upper bound $(9880500001/30000000000)n^2+16n$. The leading coefficient is approximately $0.32935$, below $1/3$. The proof compares colorings obtained by deleting edges between two sets determined by a triangle and uses an exact rational certificate. For five-critical graphs we give a hand proof of the upper bound $(13/50+o(1))n^2$. This last bound also holds for six-critical graphs with a vertex of degree $n-o(n)$. The six-critical question, Erd\H{o}s problem 917(ii), remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $f_k(n)$ be the maximum number of edges in an $n$-vertex $k$-critical graph. Erd\H{o}s problem 917(ii) \cite{EP} asks whether
+\[
+ f_6(n)=(1/4+o(1))n^2.
+\]
+A graph $G$ is \emph{$k$-critical} here if $\chi(G)=k$ and $G-e$ is $(k-1)$-colorable for every edge $e$. Graphs are finite and simple. We allow isolated vertices. Removing them gives the usual proper-subgraph convention, since deleting any nonisolated vertex removes an edge. We use $e(G)/n^2$ for density.
+
+The lower bound comes from Dirac's construction \cite{Dirac,LMY}. Join two odd cycles of the same length by all possible edges between them. The graph has chromatic number six and $n^2/4+n$ edges. Deleting a cycle edge turns one cycle into a path. For a deleted cross edge give its endpoints one shared color and use two further colors on each of the two remaining paths, with disjoint pairs of colors. Adding at most three isolates gives the asymptotic lower bound at every sufficiently large order.
+
+Pegden \cite[Theorem 1.3]{Peg} attains the same limiting density without triangles. In that class Mantel's theorem gives the matching upper bound. The question is how much more a six-critical graph can gain from triangles. Both arguments below bound that gain by comparing colorings of different edge deletions.
+
+\begin{theorem}[Five colors]\label{A}
+$\limsup_{n\to\infty} f_5(n)/n^2\le 13/50$. The same bound on limiting upper density holds along any sequence of six-critical graphs with a vertex of degree $n-o(n)$.
+\end{theorem}
+\begin{theorem}[Six colors]\label{B}
+Every six-critical graph of order $n$ satisfies
+\[
+ e(G)\le \coef n^2+16n .
+\]
+\end{theorem}
+
+Luo, Ma and Yang \cite[Theorem 1.1]{LMY} give the explicit upper coefficients $1/3-1/576$ for five colors and $3/8-1/900$ for six. Removing isolates preserves these asymptotic bounds. For six colors the comparison is
+\[
+ \frac14
+ \ \le\ \liminf_{n\to\infty}\frac{f_6(n)}{n^2}
+ \ \le\ \limsup_{n\to\infty}\frac{f_6(n)}{n^2}
+ \ \le\ \coef
+ \ <\ \frac13
+ \ <\ \frac38-\frac1{900}.
+\]
+Thus Theorem~\ref{B} puts the upper coefficient below the limiting density of the balanced complete tripartite graph. It applies to every six-critical graph, without a hypothesis on its degrees or a prescribed partition. The conjectured coefficient is still about $0.07935$ lower.
+
+For Theorem~\ref{A} we consider deletions at a single vertex. Counting how many colors occur at each vertex across these colorings gives a degree inequality on almost all triangles. For Theorem~\ref{B} we fix a triangle and count missing pairs between two of its sectors. An exact calculation on six sampled positions converts the resulting inequalities into an edge bound. The two proofs share Lemma~\ref{clean} and are otherwise independent. The appendices treat additional partition hypotheses.
+
+\section{Deletion colorings and cliques}
+A \emph{row} for $uv$ is a proper $(k-1)$-coloring of $G-uv$. The ends have the same color. Each sees every other color in $G$, since a missing color would allow the edge to be restored by recoloring one end. We call a neighbor preventing such a recoloring a \emph{blocker}. Even when we count edges in a subgraph, we take rows in the original graph.
+
+\begin{lemma}\label{clean}
+At most $\binom{k-1}{2}n$ edges of a $k$-critical graph belong to copies of $K_{k-1}$.
+\end{lemma}
+\begin{proof}
+For an edge $e$ let $C$ be the common endpoint class in its row. On vertex indicators of $(k-1)$-cliques the functional
+$v\mapsto\langle\ind_C-\ind_{V(G)}/(k-1),v\rangle$
+is one for cliques containing $e$ and zero otherwise. Indeed an intact clique uses every color and a clique through $e$ uses the endpoint color twice. Choose a basis from the clique indicators for their real span. Each edge in such a clique must occur in a basis clique. There are at most $n$ of these.
+\end{proof}
+This is a convenient consequence of the clique-incidence method. Stronger counting results and the deletion-class identity appear in the work of Gao and Ma \cite{GM} and Wang \cite{Wang}, building on earlier work including Abbott and Zhou.
+
+\section{A star of deletions}\label{stars}
+\begin{lemma}[Palette inequality]\label{palette}
+Take $t$ distinct edges with center $y$ in a $k$-critical graph. Choose one row per edge and permute labels separately so $y$ has color $0$. If $s_v$ is the number of colors at vertex $v$ across the rows, then
+\[
+ \sum_{v\in V(G)} (s_v-2)_+\ \ge\ t-2,\qquad a_+=\max(a,0).
+\]
+\end{lemma}
+\begin{proof}
+For $t\ge3$ choose a row deleting $yx$. We show that some vertex with at least three colors has a color unique to this row. If $s_x\ge3$, use $x$ itself. Otherwise freeze every vertex with at least three colors to its value in the chosen row. The center is unfrozen.
+
+As common constraints keep the palettes on unfrozen vertices and inequality on edges between them except the current star edges. Every row satisfies these constraints on restriction. Add unary prohibitions forbidding zero at unfrozen targets and forbidding at an unfrozen vertex each color of a frozen neighbor. Keep the source of each prohibition. Together they are impossible, since the frozen vertices already satisfy their mutual edges and a solution would color $G$. The chosen row violates just the prohibition of zero at $x$.
+
+A minimal inconsistent family of prohibitions has size at most two. Otherwise take three solutions of the common constraints satisfying all members of this minimal family except respectively one of three distinct members. Coordinatewise majority exists because the palettes have size at most two. It satisfies every prohibition. It preserves each required inequality because two subsets of size at least two among three rows intersect. This contradicts inconsistency.
+
+The minimal family includes the prohibition at $x$. One or two target prohibitions alone can be met by another row deleting neither target edge. Hence a second prohibition comes from a frozen neighbor. If its frozen color occurred there in any other row, that row would satisfy both prohibitions unless the inducing edge was itself deleted. In that event the frozen vertex would be the other row's target and have color zero, impossible at that vertex in the chosen row. This proves uniqueness. Removing the chosen row lowers the sum by at least one. Induct down to two rows.
+\end{proof}
+
+\begin{prop}\label{triangle}
+Let $H=G$ for $G$ five-critical, with $r=0$, or let $H=G[N_G(z)]$ for $G$ six-critical, with $r=|V(G)|-1-|V(H)|=o(|V(H)|)$. Write $m=|V(H)|$ and take degrees in $H$. All but $O(m^2)$ triangles $K$ of $H$ satisfy
+\begin{equation}\label{tri}
+ \sum_{v\in K}d(v)+\max_{v\in K}d(v)\le 2m+4+3r .
+\end{equation}
+\end{prop}
+\begin{proof}
+Take an edge $ij$ and distinct common neighbors $y,w$ in $H$. Put $P=\{i,j\}$, $U=P\cup\{y,w\}$, $S=N_H(i)\cap N_H(j)$ and $M=N_H(y)\cap N_H(w)$. For each $x\in M\setminus P$ delete $yx$ in $G$. Since $x$ sees $w$, the four vertices of $U$ have distinct colors. Fix their labels across the rows with $y$ colored zero. In the neighborhood case also fix the fifth label at $z$, which excludes it from $H$.
+
+Write $b_v=|N_H(v)\cap P|$, $d_U(v)=|N_H(v)\cap U|$. Off $M$ the palette excess is at most $(2-d_U(v))_+$, since each neighbor in $U$ forbids its label. A target can recover the center label in its own row, so contributes at most $(1-b_v)_+$. The two vertices of $P\subset M$ contribute zero. Outside $H$ the total is at most $3r$. Applying Lemma~\ref{palette} gives
+\[
+ \sum_{v\in M}\min(1,b_v)-\sum_{v\notin M}(2-d_U(v))_+\le4+3r .
+\]
+Here and below the sums are in $H$. For each vertex the signed summand equals $d_U(v)-2$ minus the indicator of $b_v=2$ and adjacency to at least one of $y,w$. This follows by separating two, one and zero adjacencies to $\{y,w\}$. Hence
+\[
+ \sum_{u\in U}d(u)\le2m+4+3r+|S\cap(N_H(y)\cup N_H(w))|.
+\]
+Discard triangles using an edge of a four-clique in $H$. By Lemma~\ref{clean} this costs $O(m^2)$ triangles, since in the neighborhood case the four-cliques extend by $z$. For each edge still in a triangle mark one remaining extension of largest original degree. Do this simultaneously and discard the marked triangles, at most $\binom m2$. In a surviving triangle let $y$ have largest degree and $ij$ be opposite. The marked alternative $w$ has degree at least $d(y)$. Neither $y$ nor $w$ sees a member of $S$, as this would put $ij$ in a four-clique. The preceding display proves \eqref{tri}.
+\end{proof}
+
+\section{A degree bound from almost all triangles}\label{degree}
+\begin{lemma}\label{global}
+Suppose graphs of order $n\to\infty$ satisfy
+\[
+ \sum_{v\in K}g_v+\max_{v\in K}g_v\le\delta_n,\qquad
+ g_v=d(v)/n-1/2,\quad \delta_n\downarrow0
+\]
+on all but $o(n^3)$ triangles $K$. Then $\limsup e/n^2\le 13/50$.
+\end{lemma}
+\begin{proof}
+Otherwise pass to a subsequence where the mean of $g_v$ tends to $g>1/50$. We take further subsequences for the finitely many bounded parameters below. A mass is a vertex count divided by $n$. Edge counts and degree sums are divided by $n^2$.
+
+\smallskip\noindent\textbf{Two choices.}
+With $E=o(n^3)$ exceptional triangles, take $k=o(n)$ tending to infinity with $E/k^3\to0$. Choose $x$ uniformly among the $k$ largest degrees, then $y$ uniformly among the $k$ largest original degrees in $N(x)$, breaking ties by a fixed order. The mean surplus ensures that a positive fraction of vertices have surplus bounded away from zero, so the second choice is possible. The expected exceptional incidences at $x$ and at $xy$ are at most $3E/k=o(n^2)$ and $6E/k^2=o(n)$. By averaging the sum of the two normalized counts we can ensure both estimates.
+
+Let $p,q$ be the limiting surpluses at $x,y$. We have $p>0$. We can require $q\le p$ by discarding the fewer than $k$ vertices of degree greater than $d(x)$ before choosing $y$ within $N(x)$. The same probability bounds apply with this convention, which we adopt. All but $o(n)$ vertices outside $N(x)$ have surplus at most $p+o(1)$, and all but $o(n)$ inside have surplus at most $q+o(1)$. If $t=p+q\le0$, then
+$g\le(1/2-p)p+(1/2+p)q\le-2p^2$.
+Thus $t>0$. The common neighborhood of $x,y$ has mass at least $t-o(1)$. Choose a set $T$ there of mass tending to $t$, omitting exceptional extensions. Each of its surpluses is at most $-p-t+o(1)$ by the triangle condition.
+
+\smallskip\noindent\textbf{Cost of edges in the first neighborhood.}
+Put $B=N(x)\setminus T$, of limiting mass $b=1/2-q$. Let $l_v=(q-g_v)_+$ on $B$, $L=\lim n^{-1}\sum_{v\in B}l_v$ and $I=\lim e(B)/n^2$. The preceding degree bounds give
+\begin{align}
+ g&\le B_0-L,\label{base}\\
+ B_0&=(1/2-p)p+bq-t(p+t)=t/2-3t^2+3tq-2q^2.\notag
+\end{align}
+On all but $o(n^2)$ edges $uv$ of $B$, the triangle $xuv$ gives $l_u+l_v\ge 2t-o(1)$. Each deficit enters at most $|B|$ times. Conversely, the degree sum on $B$ tends after normalization to $b(1/2+q)-L$. Its edges to the complement of $N(x)$ cost at most $b(1/2-p)$ and those to $T$ at most $t(1/2-p-t)$ in the limit. Therefore
+\begin{equation}\label{two}
+ 2tI\le bL,\qquad 2I\ge 2pt-L,\qquad L\ge\frac{2pt^2}{b+t}.
+\end{equation}
+The last inequality follows by multiplying the second by $t$.
+
+Since $q\le t/2$, $B_0\le t/2-2t^2$, so $t<1/4$. Write $\eps=1/48-1/50=1/1200$. If $q\le0$, then $t/2-3t^2>1/50$, whence $1/15<t<1/10$. As $b+t=1/2+p$ and $p\ge t$, \eqref{two} gives
+$L\ge2t^3/(1/2+t)>2(1/15)^3/(3/5)>\eps$,
+contradicting \eqref{base} and $t/2-3t^2\le1/48$. Hence $q>0$.
+
+\smallskip\noindent\textbf{Counting intermediate degrees.}
+Put $\lambda=q/5$. Outside $T$ divide vertices into $H,M,S$ according as their surpluses are in
+\[
+ (\lambda+\delta_n,\infty),\qquad (-3\lambda,\lambda+\delta_n],\qquad
+ (-\infty,-3\lambda].
+\]
+Write $h,m,s$ for the limiting masses, $w=s+m/2$ and $c=8q/5$. In the estimate $B_0$ each vertex outside $T$ has allowance at least $q$. We may deduct $c/2$ on $M$ and $c$ on $S$, up to vanishing errors. On $B$ we can also deduct the residual $(l_v-c)_+$, since the total deduction is at most $l_v+o(1)$ there. With $R=\lim n^{-1}\sum_{v\in B}(l_v-c)_+$ this gives
+\begin{equation}\label{rest}
+ g\le B_0-cw-R,\qquad bR\ge 2(t-c)I .
+\end{equation}
+For the second inequality sum the residuals at both ends of the same edges as in \eqref{two}. Each edge loses at most $2c$ from its previous lower bound. Here $t-c>0$ since $q\le t/2$.
+
+Keep just the edges in $H$ and between $H$ and $M$. A triangle retained has at least two vertices in $H$ and violates the degree condition, including at the moving threshold. Replace each vertex of $H$ by two nonadjacent copies and keep one copy of each vertex in $M$, copying edges between all corresponding copies. This graph still has $o(n^3)$ triangles. Any such graph on $N=O(n)$ vertices has at most $N^2/4+o(n^2)$ edges. Indeed for $N>0$ and $e'$ edges, three times the triangle count is at least $\sum d^2-Ne'\ge4(e')^2/N-Ne'$ by counting common neighbors along edges. Thus
+\[
+ (2e(H)+e(H,M))/n^2\le (h+m/2)^2/2+o(1).
+\]
+Bound the remaining degrees from $H$ by the degree sum on $S\cup T$. Add the degrees of $M,S,T$ to obtain
+\begin{align*}
+ g &\le (h+m/2)^2/2+(1/2+\lambda)m+2(1/2-3\lambda)s\\
+   &\hspace{32mm} +2(1/2-p-t)t-1/2\\
+   &= (t+w)^2/2-4t^2+2tq+\lambda(m-6s)\\
+   &\le (t+w)^2/2-4t^2+2tq+2qw/5 .
+\end{align*}
+
+\smallskip\noindent\textbf{A positive residual.}
+Completing the square and using $t\ge2q$ gives
+\[
+ (t+w+2q/5)^2>1/25+8t^2-16tq/5+4q^2/25
+ \ge 1/25+8(t-q/4)^2.
+\]
+By Cauchy--Schwarz the last square root is at least $2/15+(21/10)(t-q/4)$, since $4/9+441/800<1$. Thus
+$w>2/15+11t/10-37q/40$.
+In \eqref{rest} this yields
+\begin{equation}\label{dq}
+ g<t/2-3t^2-Dq-13q^2/25-R,\qquad D=16/75-31t/25 .
+\end{equation}
+If $D\le0$, then $t\ge16/93$ and $q\le t/2$ bounds the right side by $59t/150-119t^2/50<0$. Hence $D>0$ and
+\[
+ 1/15<t<1/10,\qquad D>D_*:=16/75-31/250,\qquad
+ Dq+R<\eps,\qquad q<\eps/D_*<1/100 .
+\]
+On the other hand \eqref{base} implies $L<\eps+3tq$. By \eqref{two},
+\[
+ 2I>2t^2-5tq-\eps\ge 2a^2-q/3-\eps,\qquad a=1/15,
+\]
+since $2t^2-5tq$ increases for $t\ge a$ in this range. Put $u=2a^2-\eps$. Both $u-q/3$ and $a-8q/5$ are positive. As $b<1/2$, \eqref{rest} gives
+\[
+ R+Dq>2(a-8q/5)(u-q/3)+D_*q
+ \ge 2au>\eps .
+\]
+Indeed $D_*>2(8u/5+a/3)$ and $2au=29/27000$. This contradiction proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{A}]
+Apply Lemma~\ref{global} to Proposition~\ref{triangle} with order $m$. In the neighborhood case at most $(r+1)|V(G)|=o(|V(G)|^2)$ edges are outside the induced graph and $m/|V(G)|\to1$. No criticality of the neighborhood was used.
+\end{proof}
+
+\section{Six colors and two sectors of a triangle}\label{pairsec}
+For the rest of the main proof let $G$ be six-critical on $n$ vertices. Remove all edges belonging to five-cliques of $G$, obtaining $H$. This costs at most $10n$ edges by Lemma~\ref{clean}. Every edge left in $H$ lies in no five-clique even in $G$. We use this stronger fact several times.
+
+Fix an ordered triangle in $H$ with anchors $0,1,2$. Its \emph{sector} $A_i$ consists of vertices adjacent in $H$ to exactly the two anchors other than $i$, including $i$ itself. Write
+\[
+ X_i=A_i\setminus\{i\},\qquad
+ U_i=\{v\notin\textstyle\bigcup_j A_j:vi\notin E(H)\},
+ \qquad b_i=1+|U_i|,\qquad z_i=|X_i|-b_i .
+\]
+Let $r_i$ be the rank over $\F_2$ of the adjacency matrix of $G[X_i]$.
+The crucial estimate is local. A lower bound on missing pairs in the full rectangle alone will not suffice.
+
+\begin{lemma}[Bridge rank]\label{bridge}
+Let $X,Y$ be disjoint sets with a specified set of edges between them. Suppose for each such edge $ab$ there is a rectangle $P\times Q$ containing it, with a two-color assignment on $P\cup Q$ for which $ab$ alone among the specified edges of the rectangle has equal endpoint colors. Suppose the indicators of all the $P$ and all the $Q$ lie in fixed binary spaces of dimensions $r,s$ respectively. The number of missing pairs is at least $(|X|-r)(|Y|-s)$.
+\end{lemma}
+\begin{proof}
+Write $P,Q$ also for their indicators and $f,g$ for the color bits extended by zero. Over $\F_2$ the restriction to edges of
+\[
+ P\otimes Q+(Pf)\otimes Q+P\otimes(Qg)
+\]
+is the coordinate vector of $ab$, with pointwise products in parentheses. The sum of the two tensor spaces with at least one prescribed factor has dimension $r|Y|+s|X|-rs$, by extending bases of the two fixed spaces. Restriction cannot increase dimension, and the edge coordinates are independent.
+\end{proof}
+The rectangle identity and dimension argument are public in \cite{Bridge}. We use them with neighborhoods inside sectors, and then restrict one factor to vertices with few misses.
+
+\begin{prop}[Pair inequality]\label{pair}
+For distinct $i,j$ let $M$ count the missing $H$-pairs between $X_i$ and $X_j$. Then
+\[
+ 4M\ge (z_i)_+(z_j)_+ .
+\]
+\end{prop}
+\begin{proof}
+\emph{Rectangles.} For an $H$-edge $ab$ between $X_i,X_j$ take a row of $G-ab$. Label the anchor colors by their indices. The endpoints together see all anchors, so their common color is a fourth label. Each $X_i$ can use only $i$ and the two nonanchor labels. Choose blockers of colors $i,j$ at $a,b$ respectively. The first blocker outside $X_i$ belongs to $\{i\}\cup U_i$, since it cannot see $i$ or belong to another sector. The analogous assertion holds at $b$. The $G$-neighborhoods of the blockers on their respective sides give the two masks of Lemma~\ref{bridge}. Inside them only the two nonanchor labels occur. For any $L\subseteq X_i$ the same argument on $L\times X_j$ gives at least
+\begin{equation}\label{restricted}
+ (|L|-b_i-\rk G[L,X_i])_+(z_j-r_j)_+
+\end{equation}
+missing pairs. Here the rank denotes the indicated submatrix of the adjacency matrix of $G$. The internal blockers supply columns of this submatrix and there are at most $b_i$ further columns.
+
+\smallskip\noindent
+\emph{An internal edge.} For $uv\in E(G[X_j])$ and third anchor $k$, put $W=X_i\cap N_H(u)\cap N_H(v)$. This set is independent in $G$, since an edge within it would complete a five-clique with $u,v,k$ through the surviving edge $uk$. For each $w\in W$ delete $wj$. In this row $u,v,k$ form a triangle, and $w,j$ share a fourth color. Anchor $i$ and every other member of $W$ see $u,v,k,j$, so use the fifth color. A fifth-color blocker of $w$ therefore misses all of $W\setminus\{w\}$ and has no edge to $i$. It may equal $i$. These blockers are distinct across the rows, outside $W$, with at most $b_i$ outside $X_i$. Consequently $2|W|\le |X_i|+b_i$. The internal blockers and their partners in $W$ give a principal submatrix
+$\left(\begin{smallmatrix}0&I\\ I&*\end{smallmatrix}\right)$
+of full rank, so $r_i\ge 2(|W|-b_i)$. The number of vertices of $X_i$ missing at least one end of $uv$ in $H$ is at least
+\[
+ B_i=\max\{z_i/2,z_i-r_i/2\}.
+\]
+
+\emph{Matchings.} There exists a matching of size $\nu_j=r_j/2$ in $G[X_j]$. Indeed select coordinate vectors giving a basis modulo the radical of the symmetric form. The corresponding principal submatrix is invertible. In its determinant expansion fixed points give zero, and reversing the long cycle containing the least vertex in a cycle of length at least three cancels such terms in pairs over $\F_2$. A surviving term consists of transpositions. This includes the empty matching at rank zero. Hence $M\ge\nu_jB_i$, and likewise with $i,j$ reversed.
+
+\smallskip\noindent
+\emph{Localization.} Assume $z_i,z_j>0$. If either $D_i=z_i-r_i$ or $D_j=z_j-r_j$ is nonpositive the matching bounds suffice. Otherwise fix the matchings above and let $J_i$ be the unmatched vertices in $X_i$. For $x\in X_i$ write $q_j(x)$ for its misses in $X_j$ and $c_j(x)$ for the number of matched pairs there meeting those misses. Put $F_i=M-\nu_i B_j$ and $F_j=M-\nu_j B_i$. The union estimates give
+\[
+ \sum_{x\in J_i}q_j(x)\le F_i,\qquad
+ \sum_{x\in X_i}(q_j(x)-c_j(x))\le F_j .
+\]
+Take $L=\{x\in J_i:q_j(x)<D_j/2\}$. Every internal $G$-neighbor $y$ of a vertex of $L$ satisfies
+$q_j(y)>B_j-D_j/2=\nu_j+D_j/2$.
+Since $c_j(y)\le\nu_j$, at most $2F_j/D_j$ columns in $G[L,X_i]$ can be nonzero. Apply \eqref{restricted}, use $(v)_+\ge v/2$, and add the misses on $J_i\setminus L$. This gives
+\[
+ F_i\ge (D_j/2)(|J_i|-b_i)-F_j=D_iD_j/2-F_j .
+\]
+Finally $B_i=z_i-\nu_i$ and $B_j=z_j-\nu_j$, so
+$2M\ge D_iD_j/2+\nu_i B_j+\nu_jB_i=z_i z_j/2$.
+\end{proof}
+
+For the first two sectors put $A=A_0,B=A_1,U=U_0,V=U_1$, with masses $a,b,u,v$ in units of $n$. Let $m$ be the number of missing $H$-pairs between $A,B$ divided by $n^2$. Since $z_0/n=a-u-2/n$ and similarly on side 1, Proposition~\ref{pair} implies
+$4m\ge(a-u)_+(b-v)_+-2(a+b)/n$
+by decreasing each factor by at most $2/n$. Thus
+\begin{equation}\label{cubic}
+ (a+b)[4m-(a-u)(b-v)]+uv(u+v)/4\ge-2/n.
+\end{equation}
+Indeed only $a<u,b<v$ can cause a loss from removing positive parts. In that case use $a(u-a)\le u^2/4$, $b(v-b)\le v^2/4$. Also $a+b\le1$.
+
+\section{The common neighborhood}\label{mom}
+Keep the ordered triangle. Its common $H$-neighborhood $T$ is independent even in $G$, by the five-clique exclusion. Let $L$ be the set seeing at most one anchor in $H$. For uniform $x\in V(G)$ put
+\[
+ t=|T|/n,\; h=|L|/n,\; s_x=|N_H(x)\cap T|/n,\quad
+ S=\E s_x,\; R=\E s_x(t-s_x),\; J=\E\ind_L(x)(t-s_x).
+\]
+Let $p$ maximize $s_x$ over nonanchors, $z=t-p$, $d=(2p-t)_+$ and $F=p(1-2p)$.
+
+\begin{lemma}\label{moments}
+We have $J\ge hz$ and
+\[
+ S\le F+3t/n,\qquad R\le (1-t)pz+d(F-S+2p/n).
+\]
+\end{lemma}
+\begin{proof}
+No anchor lies in $L$, proving the first assertion. For $p>0$ choose a maximizing nonanchor $x$ and $W=T\cap N_H(x)$. As in Luo, Ma and Yang \cite[Lemma 2.1]{LMY}, for each $w\in W$ delete $xw$. Then $x,w$ share a fourth color beyond the anchor colors. Every other member of $W$ uses the fifth. A fifth-color blocker of $w$ lies outside $T$, is a nonanchor, and misses $W\setminus\{w\}$. Thus the $pn$ blockers are distinct and have $s$-values at most $z+1/n$. For $p=0$ take the empty family. Allowing for the three anchors gives
+\[
+ S\le(1-t)p+3z/n-p(p-z-1/n)=F+(3z+p)/n .
+\]
+If $2p\le t$, $s(t-s)$ is increasing up to $p$ and vanishes at the anchors, giving the desired bound. Otherwise on the complement of $T$ use
+$s(t-s)=pz+d(p-s)-(p-s)^2$.
+The blockers contribute at least $p(d-1/n)_+^2$ to the normalized sum of squares. Since $(1-t)p=F+pd$ and $(d-1/n)_+^2\ge d^2-2d/n$, summation proves the second estimate.
+\end{proof}
+
+Set $\rho=2e(H)/n^2$ and $\theta=0.262$. All terminating decimals denote exact rationals. If any triangle has $t>\theta$, Tur\'an's theorem on $H-T$ and $F\le1/8$ imply
+\begin{equation}\label{large}
+ \rho\le \tfrac34(1-t)^2+2S\le 0.658483+6/n .
+\end{equation}
+Henceforth assume every triangle has $t\le\theta$. For either triple
+\[
+ (P,Q,C)=(0.68,0.84,0.064),\quad (1,2.2,0.052)
+\]
+write $q=(4-P)t-(1-P)-Qh$. We claim
+\begin{equation}\label{momentcut}
+ 6[t(t-S-2t^2)-PR+QtJ+Ctq^2]\ge-1.24/n .
+\end{equation}
+Indeed substitute Lemma~\ref{moments}, retaining the coefficient $t-Pd\ge0$ of $F-S$ before using its lower bound. With $p=t-z$ the bracket is at least
+\[
+ [2t+P(1-t)]z^2-tqz+Ctq^2-
+ \frac{3t(t-Pd)+2Ppd}{n}.
+\]
+The quadratic is nonnegative because $4C[2t+P(1-t)]\ge t$. This is affine in $t$ and holds at $0,\theta$ for each triple. The error numerator is at most $3t^2$ as $2p\le3t$. Now $18\theta^2<1.24$.
+
+\section{A finite six-position certificate}\label{cert}
+Draw six independent uniform vertices of $H$ with replacement. Let $e_{ij}$ be their adjacency bits, zero on coincident samples. Indices refer to positions. Set all three expressions below to zero unless $0,1,2$ form a triangle. Otherwise subscripted sets denote membership bits for the indicated position. Put
+\begin{align*}
+ D_0={}&(A_5+B_5)[4A_3B_4(1-e_{34})-A_3B_4+U_3B_4+A_3V_4]\\
+ &+U_3V_4[(U_5+V_5)/4-A_5-B_5].
+\end{align*}
+Its conditional expectation is the left side of \eqref{cubic}. For the two triples in order, define $D_1,D_2$ using $\ell_i=(4-P)T_i-(1-P)-QL_i$ by
+\begin{align*}
+ D={}&6T_3[T_5(1-e_{34})-2T_4T_5-PT_4 e_{35}(1-e_{45})\\
+ &\hspace{24mm}+QT_5 L_4(1-e_{34})+C\ell_4\ell_5].
+\end{align*}
+Their conditional means are the left sides of \eqref{momentcut}. In particular conditioning on position 5 gives $R$ for the product multiplying $-P$ inside the factor 6, while conditioning on position 4 gives $tJ$ for the $Q$ term. The square uses independent positions 4 and 5. The same lower estimates hold unconditionally, as the lower bounds are nonpositive.
+
+\subsection*{Matrix entries}
+Use the integer matrices in \texttt{verification/certificate.json} in the order in Table~\ref{roots}, one matrix per listed code. This is a finite version of the positive quadratic forms used in flag algebra arguments \cite{Raz}. A root consists of the first $k$ positions. Encode its internal adjacency bits in lexicographic pair order, first pair least significant. If the code is listed, take two consecutive blocks of the given length immediately after the root. Each block gives one index, starting at zero. Ignore unused positions. The two indices select an entry $M_{ij}$ of that matrix. A code absent from the row contributes zero.
+
+\begin{table}[ht]
+\caption{Root codes and extension indices.}\label{roots}
+\centering\small
+\begin{tabular}{clccl}
+\toprule
+$k$&Codes&Length&Dimension&Index\\
+\midrule
+3&0,1,3,7&1&8&Root adjacency code\\
+4&0,1,3,7,11,12,13,15,30,31,63&1&16&Root adjacency code\\
+2&0,1&2&20&$v(v+1)/2+u+10e$\\
+1&0&2&6&Root incidences $+3e$\\
+0&0&3&4&Internal edge count\\
+\bottomrule
+\end{tabular}
+\end{table}
+The root adjacency code of a vertex has its bit for position 0 least significant. For pairs $u\le v$ are the two sorted codes and $e$ is their mutual bit. Given the actual root vertices, the two indices are independent with the same distribution $\pi$. The expected entry is $\pi^\top M\pi\ge0$ whenever $M$ is positive semidefinite. This argument also handles roots with repeated vertices.
+
+\begin{lemma}[Exact computation]\label{finite}
+The 19 matrices are positive definite. With
+$\lambda=(0.4934712133,7.6176493100,0.6955620288)$, the maximum over $K_5$-free graphs on six positions of the mean over all permutations of
+\[
+ e_{01}+\sum_{j=0}^2\lambda_jD_j+10^{-10}\sum_{\text{enabled }M} M_{ij}
+\]
+is $9880500001/15000000000$.
+\end{lemma}
+\begin{proof}
+The supplied \texttt{verification/six.py} is an exact, reproducible calculation. For each symmetric matrix perform $LDL^\top$ elimination over the rationals, check that all diagonal pivots are positive and multiply back. Enumerate the $2^{15}$ edge words in lexicographic pair order with the first bit low. Reject each word containing all ten pairs of any five positions. For each previously unseen word use the $720$ permutations to assign an orbit, then score each surviving labeled word once. Each distinct word in an orbit has the same number of preimages by the orbit-stabilizer formula. There are $32\,596$ words in $150$ orbits. The largest mean occurs only on the orbit of word $31$ (a star). The program compares each rational orbit mean to the stated fraction and checks equality there.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{B}]
+The sampled graph cannot contain a five-clique even with collisions. Its law is invariant under permutations. Thus the expectation of the score is at most the maximum in Lemma~\ref{finite}. The expected first bit is $\rho$. By the matrix argument and the three nonnegative multipliers,
+\[
+ \rho\le\frac{9880500001}{15000000000}
+ +\frac{2\lambda_0+1.24(\lambda_1+\lambda_2)}n
+ =\frac{9880500001}{15000000000}+\frac{11.295324486712}n .
+\]
+This also covers \eqref{large}. Divide by two and restore at most $10n$ edges. The linear coefficient is at most $15.647662243356<16$.
+\end{proof}
+
+\section{Relation to problem 917(ii) and verification}\label{status}
+A vertex of degree $n-o(n)$ excludes its color from all but $o(n)$ vertices in the deletion colorings used in Proposition~\ref{triangle}. This gives the coefficient $13/50$ in Theorem~\ref{A}, just $1/100$ above $1/4$. Dirac's examples themselves have maximum degree $n/2+2$, so the hypothesis misses even a family attaining the lower coefficient. Theorem~\ref{B} avoids that hypothesis by working at every triangle that survives the removal of five-clique edges.
+
+Proposition~\ref{cut} gives the quarter coefficient under a local cover condition on a cut with $o(n)$ vertices outside it. Proposition~\ref{four} controls only four edge counts. Neither gives an upper bound of $(1/4+o(1))n^2$ for arbitrary six-critical graphs. The constructions in \cite{Gu} address larger chromatic numbers.
+
+\smallskip\noindent\textbf{Verification.}
+Theorem~\ref{A} has a hand proof. The repository includes the rational certificate for Lemma~\ref{finite} and the interval calculation for Proposition~\ref{four}. Run \texttt{python3 -B verification/run.py} from the repository root. These checks cover the finite calculations. The graph arguments have no formal verification or independent referee report. We make no claim of priority.
+
+\section*{Use of AI tools}
+The mathematical arguments and the integer certificate arose from human-directed research with AI tools. ChatGPT (OpenAI) wrote this paper and the Python verification programs. It identified a gap in an earlier proof of Theorem~\ref{A}, derived the residual estimate \eqref{rest} used here and compared the finite calculations with the earlier programs. The accompanying audit describes the extent of these checks.
+
+\appendix
+\section{Switching across a fixed cut}\label{switch}
+Here $G$ is six-critical and $V(G)=A\sqcup B\sqcup R$, with sizes $a,b,r$. Fix probability measures $\mu_S$ on each side $S=A,B$. Let $D_S$ be the largest mass of nonneighbors in $S$ of any opposite vertex. In a row for a cross edge, call a label \emph{shared} if used on both sides and \emph{private} if used on exactly one. Occurrences in $R$ do not enter this convention.
+
+\begin{lemma}\label{variance}
+Fix $0<\eta\le1$. Take rows for distinct cross edges at one center, giving that center label zero. Suppose each deleted endpoint has mass at most $\eta/8$ on its side. In each row assume at most one private label per side, and for each side and distinct shared labels $i,j$ assume
+\begin{equation}\label{margin}
+ \mu_S(S_i)+\mu_S(S_j)\ge D_S+\eta ,
+\end{equation}
+where $S_i$ denotes the class on $S$. There are $O_\eta(r+1)$ rows.
+\end{lemma}
+\begin{proof}
+Group by the status of each label (absent, private on a specified side, or shared) and by the ten integers $\lfloor4\mu_S(S_i)/\eta\rfloor$. This gives boundedly many groups in terms of $\eta$. Work in any subfamily of one group.
+
+If a vertex opposite $S$ switches between two shared labels $i,j$ in rows $p,q$, then $S_i(p)\cup S_j(q)$ has mass at most $D_S+\eta/4$, allowing for both deleted endpoints. The sum of the masses is at least $D_S+3\eta/4$ by \eqref{margin} and grouping. Thus at least $\eta/2$ mass on $S$ also switches. Call rows with such a switch incompatible.
+
+In a family of $t$ rows take a maximal matching of incompatible pairs. Unmatched rows use at most two labels at each cut vertex, since there is at most one private label there. Lemma~\ref{palette} leaves at most $3r+2$ unmatched rows. For $t\ge6(r+1)$ there are at least $t/4$ matched pairs. Summing the switching mass over them and using total mass two shows that some vertex switches on at least $\eta t/16$ pairs. Among ten unordered label pairs, one appears at least $\eta t/160$ times there. Thus both labels occur at that vertex in at least $ct$ rows with $c=\eta/640$.
+
+Let $p_{v,i}$ be the proportion of rows with color $i$ at $v$. Define
+\[
+ E=\sum_{S=A,B}\sum_{v\in S}\mu_S(v)\sum_i p_{v,i}^2\le2.
+\]
+Let $N$ be the chosen vertex's neighborhood in the opposite side. The two labels have combined mass at least $\eta$ on $N$ in each row. Choose one with mean mass at least $\eta/2$. Split the rows according as the vertex has that label or not. Both pieces have relative size at least $c$. In the first piece the label's mass on $N$ is at most $\eta/8$ in each row. Cauchy--Schwarz gives weighted squared change of its frequencies at least $9\eta^2/64$. The weighted mean of the two new energies equals the old energy plus the weighted mean of squared frequency changes, by expanding squares. Some piece thus increases $E$ by at least $c\eta^2/8$. Keeping it repeatedly for $K=1+\lceil 8/(c\eta^2)\rceil$ steps is impossible, since the initial energy is nonnegative and the final value at most two. A group of size at least $6(r+1)c^{-K}$ would permit all $K$ steps.
+\end{proof}
+
+\begin{lemma}\label{control}
+Let $U\subseteq N_G(x)$ have size $N$. Fix $t$ control vertices outside $U\cup\{x\}$. For each $y\in U$ suppose a row for $xy$ uses on $U-y$ only a pair of labels occurring nowhere outside $U$ and the controls. The pair may vary with $y$. Then
+\[
+ e(U)\le N+\max(tN/4,t^2).
+\]
+\end{lemma}
+\begin{proof}
+If $G[U]$ has an odd cycle, a shortest one contains every vertex, since removing any vertex leaves a bipartite graph. It has no chord, giving $e(U)=N$. Otherwise fix a bipartition of each component $C$. Let $h_C$ count vertices whose removal leaves $C$ connected or empty. For each such $y$ align the two labels in its row with the bipartition of $C-y$ and extend to $y$, choosing either orientation in the empty case. The endpoint label is outside the pair because $x$ has it. Some control of the proposed label must see $y$ to prevent repair. It sees no other vertex on that side of $C$, so can be chosen at most once per side. A control chosen twice in $C$ sees both sides. It cannot serve another component, since in that row $C$ would be intact and use both labels.
+
+Let $s_C$ count controls chosen twice in $C$, $s=\sum s_C\le t$. Then $h_C\le t-s+2s_C\le t+s$. Therefore
+$\sum h_C^2\le(t-s)N+2s(t+s)\le\max(tN,4t^2)$
+by convexity on $[0,t]$.
+For a nonsingleton split recursively at articulation vertices into two connected pieces sharing just the splitting vertex. The final block sizes $b_i\ge2$ satisfy $\sum(b_i-1)=|C|-1$. Each original articulation must be split, giving at least $|C|-h_C+1$ blocks. Thus $\sum(b_i-2)\le h_C-2$. Summing $b_i^2/4=(b_i-1)+(b_i-2)^2/4$ gives $e(C)\le |C|-h_C+h_C^2/4$, valid also for singletons. Sum over components.
+\end{proof}
+
+\begin{prop}[Local cover condition]\label{cut}
+Suppose $0<\eta\le1/16$, $a,b\ge64/\eta$ and every vertex on either side misses at most one quarter of the opposite side by count. Suppose also $D_S\le1/4-\eta$ and, for every opposite vertex $z$, each vertex cover of $G[N(z)\cap S]$ has $\mu_S$-mass at least $D_S+2\eta$. Then
+\[
+ e(G)\le n^2/4+O_\eta(n(r+1)).
+\]
+\end{prop}
+\begin{proof}
+Set aside vertices of mass greater than $\eta/8$, at most $8/\eta$ per side. Call a cross edge good if some row has at least two private labels on each side. For each other edge with light endpoints choose a row. Each shared label has mass at most $D_S+\eta/8$ on $S$, by taking an opposite representative.
+
+If a side with at most one private label had at most two shared labels, take an opposite representative of one shared label (the endpoint label is shared). In its neighborhood delete any occurrence of that label and the other shared class if present. This costs at most $D_S+\eta/4$ and leaves an independent set, impossible. Thus at least three labels are shared. A side without private labels requires five shared labels by the mass bound. The only alternatives are three shared labels with one private per side, or five shared labels. In the first case take an opposite representative of the third shared label. Any two shared classes together with at most one light endpoint cover its neighborhood on $S$, giving \eqref{margin}. In the second case any two have mass at least $1-3(D_S+\eta/8)\ge D_S+\eta$. Lemma~\ref{variance} bounds the number of such edges at a light center by $O_\eta(r+1)$.
+
+For light $x\in A$ let $q$ count its misses in $B$. Remove heavy and nongood targets from its opposite neighborhood, say $s=O_\eta(r+1)$ vertices, leaving $U$ of size $N=b-q-s$. In a good row at $xy$ all five labels are accounted for, with just the endpoint label shared. Thus $U-y$ uses only the private pair of $B$. Apply Lemma~\ref{control} with $B\setminus U$ and $R$ as controls. Cap the maximum there by $b^2$ using the trivial bound. For fixed $N$ this capped function of $t$ has slopes at most $2b$ and value at most $bq/4$ at $t=q$, since $q\le b/4$. Taking $t=q+s+r$ and restoring the $s$ targets yields
+$e(N(x)\cap B)\le bq/4+O_\eta(b(r+1))$.
+
+Write $M=ab-e(A,B)$. Each edge in $B$ has at least $a/2$ common neighbors in $A$. Heavy centers contribute at most $4b^2/\eta$ before division. Hence
+\[
+ e(B)\le bM/(2a)+O_\eta(b(r+1))+8b^2/(\eta a)
+\]
+and symmetrically for $A$. Adding the cross edges gives main term
+$(a+b)^2/4-(a-b)^2(1/4-M/(2ab))\le(a+b)^2/4-(a-b)^2/8$.
+For $b\ge a$, $b^2/a+a^2/b\le(b-a)^2/a+2b$. Our size cutoff absorbs the quadratic error. Interchange sides otherwise and add at most $rn$ edges at $R$.
+\end{proof}
+The cover condition is an additional hypothesis even for a complete cut. For example an independent side has cover number zero.
+
+\section{Four edge counts and harmonic vectors}\label{harmonic}
+\begin{prop}\label{four}
+Let six-critical graphs of order $n\to\infty$ have partitions $A,B,C,D$ with $|A|,|B|,|C|\ge\eta n$ for fixed $\eta>0$. Suppose each of $AB,AC,BC$ is missing $o(n^2)$ pairs. Then
+\[
+ \limsup \frac{e(A,B)+e(A,C)+e(B,C)+e(A,D)}{n^2}<\frac14 .
+\]
+\end{prop}
+This counts neither $BD,CD$ nor any internal edges. There is no hypothesis on the distribution of the $AD$ edges. For related obstructions to three nearly joined parts see Yu \cite{Yu} and the public rank argument and conditional results in \cite{Bridge}.
+
+\subsection*{Parameters and rows}
+Suppose a subsequence has counted density tending to at least $1/4$. Trim $o(n)$ vertices from the first three parts into a separate set $S$ so that all remaining vertices there miss $o(n)$ vertices in each other main part uniformly. Use the square root of the total missing count plus one as cutoff. This changes the counted sum by $o(n^2)$. Keep the original graph for every row.
+
+Use $N=|A|$ after trimming as unit. Write $b,c,d$ for the sizes of $B,C,D$ divided by $N$, $R=B\cup C$, $s=b+c$. For $v\in D$ put $r_v=1-|N_G(v)\cap A|/N$ and $M=N^{-1}\sum_{v\in D}r_v$. Pass to convergent subsequences of the bounded parameters as necessary, using the same letters for limits. From $4(s+bc+d-M)\ge(1+s+d)^2$ in the limit,
+\begin{equation}\label{upper}
+ 0\le M\le bc-(1-s-d)^2/4\le U=(1-d)(2s+d-1)/4.
+\end{equation}
+In particular $d\le1$.
+
+Choose one row per edge $xy$ with $x\in R,y\in A$. Fix $\eps_N\to0$ with $\eps_NN\to\infty$ larger than every trimmed cross nondegree plus two. In a row call the endpoint color zero. It occurs at most $\eps_NN$ times in each main part by the cross degrees of $x,y$. Any label occurring more often in one main part is absent from both others. Name the most frequent labels of $A,B,C$ respectively $\alpha,\beta,\gamma$, breaking ties arbitrarily. These are distinct and nonzero for large $N$. Call the remaining label $\delta$. Labels vary with rows. Thus $A$ uses only $\alpha,0,\delta$, and similarly on the other parts.
+
+Let $k$ be the minimum size of the $\delta$ class in $A$ divided by $N$ over these rows. Then $0\le k\le1/2$. A minimizing row supplies a fixed vertex cover in $A$ of size $(k+o(1))N$, consisting of the zero and $\delta$ classes. The real adjacency rank on $A$ is at most $(2k+o(1))N$, by separating cover rows from rows supported on the cover. Call a row bad if $\delta$ occurs more than $\eps_NN$ times in $B$ or $C$, and good otherwise. A bad row has no $\delta$ in $A$. Even one $\delta$ in $R$ implies at most $\eps_NN$ occurrences in $A$.
+Put
+\[
+ D_+=\{v\in D:r_v\ge1/2-4\eps_N\},\quad
+ D_{++}=\{v\in D:r_v\ge1-4\eps_N\},\quad D_-=D\setminus D_+,
+\]
+and $t=|D_+|/N$, $h=|D_{++}|/N$, $P=N^{-1}\sum_{D_-}r_v$. Every vertex of $D_-$ sees an $\alpha$ in $A$ in every row, since $\alpha$ occupies at least $(1-\eps_N)N/2$ vertices there. If $\delta$ occurs in $R$, an $\alpha$ in $D$ must belong to $D_{++}$. In the limit
+\begin{equation}\label{masses}
+ 0\le h\le t\le d,\qquad P+(t+h)/2\le M.
+\end{equation}
+Choose an $\alpha$ blocker $w$ of $y$ in every row. It lies in $A\cup S\cup D_+$. Its mask $T=N_G(w)\cap A$ contains $y$ and uses only $0,\delta$.
+
+\subsection*{The sizes of the other two parts}
+We have $h<1$, since $h=1$ forces $d=1$ and contradicts \eqref{upper}--\eqref{masses}. A good row exists for all sufficiently large orders. Otherwise, along a subsequence all masks $T$ use only zero and have rank at most $(h+o(1))N$ because $k=0$ and the external blockers lie in $S\cup D_{++}$. For fixed $x$ these masks restrict to all coordinate units on $N_G(x)\cap A$, impossible. One good row gives fixed covers in $B,C$ of size $o(N)$.
+
+For $x\in B$ a $\beta$ blocker yields a mask $Y$ in $B$ from a blocker in $B,S$ or $D$, with total rank at most $(d+o(1))N$. If $\delta$ is absent in $B$, $\mathbf e_y\otimes\ind_Y$ restricts to the $yx$ coordinate on $AB$ edges. Otherwise $T,Y$ both use just the two allowed labels $0,\delta$. Assign signs $1/2,-1/2$ to them. On $T\times Y$ the sum of endpoint signs gives the same unit on actual edges, since $yx$ alone has equal labels. Extending by zero yields a tensor sum with one mask factor in each term. In this second case $k=o(1)$ whenever such rows exist, and all $T$ used here have rank at most $(h+o(1))N$. With the two ranks divided by $N$ tending to $u,v$, the real version of the dimension count in Lemma~\ref{bridge} gives $b\le ub+v-uv$. Since $u\le h<1$, $b\le v\le d$. Likewise $c\le d$. Thus
+\begin{equation}\label{small}
+ s\le2d,\qquad U\le(1-d)(5d-1)/4\le1/5,\qquad t\le2/5.
+\end{equation}
+
+\subsection*{Choosing a fixed graph}
+Run the next argument separately for each row of the table. Here $\omega(r)=1-c_*(r)/2$, evaluated only on $D_-$.
+\[
+\begin{array}{cccc}
+\toprule
+c_*(r)&\omega(r)&u_0&u_\delta\\
+\midrule
+2r&1-r&1&1-k\\
+r+2k&1-k-r/2&1-k&1-3k/2\\
+\bottomrule
+\end{array}
+\]
+For a good row let $F$ be the vertices of $D_-$ colored zero or $\delta$. Let $L$ minimize $N^{-1}\sum_{v\in F}\omega(r_v)$ over good rows. We first show in the limit that
+\begin{equation}\label{cost}
+ (1-t)L\le(u_0+u_\delta)P.
+\end{equation}
+For $y\in A$ put $m_y=|D_-\setminus N_G(y)|/N$, so the average of $m_y$ is $P$. In a good row at $xy$, the zero vertices of $F$ miss $y$, and its $\delta$ vertices miss every $\delta$ vertex in $A$, so have $r_v\ge k$. Their weights are bounded by $u_0,u_\delta$ respectively. For each $\delta$ vertex $v$ in $A$ we get $L\le u_0 m_y+u_\delta m_v$. Put $J=L/(u_0+u_\delta)$. For a low $y$, meaning $m_y<J$, this forces $m_v\ge2J-m_y>J$ since $u_0\ge u_\delta>0$.
+
+Fix $x\in R$ and ignore its $o(N)$ nonneighbors in $A$. For every low neighbor $y$, the row at $xy$ has no other low neighbor of $x$ in $A$ colored zero or $\delta$, by propriety, the preceding argument and absence of $\delta$ in $A$ in bad rows. Thus its blocker $w$ sees exactly $y$ among the low neighbors, and these blockers are distinct. If any such row is bad, all but $o(N)$ of $A$ are independent in that fixed row. At most $o(N)$ low neighbors can then have internal blockers, since either the low vertex or its distinct blocker is exceptional. So there are at most $(t+o(1))N$ low neighbors.
+
+Otherwise, if there are any low neighbors, choose $y_*$ minimizing $m_y$ among them. In its fixed good row the $\delta$ class $W$ in $A$ satisfies $m_v\ge2J-m_{y_*}$ throughout. All but $o(N)$ low neighbors are in the independent $\alpha$ class. Counting their distinct blockers outside that class gives at most $|W|+(t+o(1))N$ low neighbors. Each excess $m_v-J$ on $W$ covers one deficit $J-m_y$ of any low neighbor. In both cases at most $(t+o(1))N$ deficits of size at most $J$ remain. This proves \eqref{cost}.
+
+Fix a minimizing good row and its $F$, with $f=|F|/N$. Delete the $o(N)$ zero and $\delta$ vertices from $R$ in this row to define $R_0$. The induced graph on $R_0\cup(D_-\setminus F)$ is bipartite in $G$, using only $\beta,\gamma$. Let $H$ be the component containing $R_0$. Indeed the remaining $B,C$ vertices induce a connected graph even after any further $o(N)$ deletions from $R_0$, since each side is linear and any two on one side share an opposite neighbor. Put
+\[
+ Z=S\cup(R\setminus R_0)\cup D_+\cup F .
+\]
+Every neighbor of $H$ outside $H\cup A$ lies in $Z$, of size $(t+f+o(1))N$. Keep this graph, its two sides and the terminal set $R_0$ fixed.
+
+\subsection*{Hitting distributions}
+For $v\in H$ let $\mu_v$ be the vector of probabilities of first hitting each terminal in a simple random walk on $H$ starting at $v$, allowing time zero. Finiteness and connectivity give almost sure hitting. Thus $\mu_x=\mathbf e_x$ at terminals. For $z\in Z$ and a side $I$ of $H$ fix $p_{z,I}=\sum_{v\in I\cap N_G(z)}\mu_v$.
+
+Consider any good row at $xy$ with $x\in R_0$. Let $X$ consist of vertices other than $x$ in $H$ now colored zero or $\delta$. All vertices of $H-X-x$ have labels $\beta,\gamma$, since $\alpha$ is excluded throughout $D_-$. Only $o(N)$ terminals have been removed. Let $K$ be the component containing all remaining terminals. Orient the two labels on $H$ to agree on $K$. Recolor the component of $x$ in $H-X$ by this orientation. This repairs $xy$. A new conflict must occur, and it must involve a vertex $z\in Z$, since $A$ uses neither label, $X$ uses neither and the recolored component has no other neighbors in $H-X$.
+
+Let $I$ be the side assigned the color of $z$. No neighbor of $z$ on $I$ lies in $K$, by propriety before the change. Starting at any neighbor of $z$ on $I$, a walk cannot reach a terminal outside $X\cup\{x\}$ without first hitting $X\cup\{x\}$, since otherwise its start lies in $K$. Condition on this first hit. At least one starting neighbor belongs to the recolored component, so has positive probability of reaching $x$ before $X$. Summing the resulting decompositions of $\mu_v$ gives
+\begin{equation}\label{hit}
+ \mathbf e_x\in\spn\bigl(\{p_{z,I}\}\cup\{\mu_v:v\in X\}\bigr).
+\end{equation}
+This uses no smallness of $X$ away from the terminals.
+
+\subsection*{A single dimension count}
+Work in real matrices on $R_0\times A$ restricted to actual edges. Split the current mask $T$ into $T_0,T_\delta$ by label. Since $N_G(x)\cap T_0=\{y\}$, tensoring \eqref{hit} with $\ind_{T_0}$ represents the edge unit. We bound the dimensions of spaces that work across all rows, in units of $N^2$.
+
+\begin{enumerate}
+\item The fixed vectors $p_{z,I}$ with arbitrary second factor cost at most $2(t+f)+o(1)$.
+\item If $v\in X$ has label zero, it misses $T_0$. If it has label $\delta$ it misses $T_\delta$, and we write $\ind_{T_0}=\ind_T-\ind_{T_\delta}$. All missing coordinates use fixed vectors $\mu_v\otimes\mathbf e_u$ for nonedges $vu$ with $u\in A$. They vanish on restriction for $v\in R_0$.
+\item The remaining terms at terminals use $\mu_v\otimes\ind_T$ when $\delta$ occurs in $R_0$. In these rows $k\le\eps_N$ and the masks have rank at most $(h+o(1))N$ by the $A$ cover and the external pool $S\cup D_{++}$. The same space handles all bad rows directly, since $T=T_0$ then. Charge $E=sh$ in the limit if $k\to0$ and zero otherwise.
+\item For each $v\in H\setminus R_0$ pay $r_vN$ coordinates for nonedges. It suffices to count the masks on $N_G(v)\cap A$, since changing other coordinates has already been allowed. External blockers contribute at most $(t+o(1))N$ there, and internal ones at most $(2k+o(1))N$. If $v$ ever occurs with label $\delta$ in $X$, fix such a row. All except $o(N)$ of $N_G(v)\cap A$ then have label $\alpha$. Hence the adjacency matrix on $A$ restricted to these columns has rank at most $(r_v+o(1))N$, counting the rows outside this neighborhood and the small cover inside it. Without such a row no mask term is needed. The total cost at $v$ before normalization is at most
+\[
+ N(t+r_v+\min(2k,r_v)+o(1))\le N(t+c_*(r_v)+o(1)).
+\]
+\end{enumerate}
+The errors are uniform by the common trimming and color thresholds. Including unused vertices of $D_-\setminus F$ can only increase the bound. There are $(s+o(1))N^2$ independent edge units. Thus in the limit, interpreting normalized sums by their limits,
+\begin{align*}
+ s&\le2(t+f)+E+t(d-t-f)+N^{-1}\sum_{v\in D_-\setminus F}c_*(r_v)\\
+  &=(2+d-t)t+E+N^{-1}\sum_{v\in D_-}c_*(r_v)+2L-tf.
+\end{align*}
+Since $f\ge L$, use $2L-tf\le(2-t)L$. Applying \eqref{cost} for each choice of weights gives the following scalar test.
+
+\subsection*{Excluding the parameter range}
+Set $C_0=(2+d-t)t$, $H_0=(2-t)/(1-t)$ and $m=U-t/2$. Then $0\le P\le m-h/2$ by \eqref{upper} and \eqref{masses}. If $k$ tends to zero, both bracket coefficients below are at least five, so their $h/2$ deduction covers $E=sh$ since $s\le2$. Otherwise $E=0$. Hence
+\begin{align}
+ s&\le C_0+[2+H_0(2-k)]m,\label{boxa}\\
+ s&\le C_0+[1+H_0(2-5k/2)]m+2k(d-t).\label{boxb}
+\end{align}
+These use the same $s,d,t,k$ even though the two frozen graphs may differ. For $0<s\le1/4$, $t\le2U$, $H_0\le8/3$, so \eqref{boxa} implies $s\le14U\le14s^2/4<s$ by completing the square.
+
+For completeness the following rational subdivision excludes the remaining closed box. Start with $1/4\le s\le2$, $0\le d\le1$, $0\le t\le1/2$, retaining \eqref{small} and $t\le d$. In a box denote lower and upper endpoints by subscripts $l,u$. Reject impossible order or cutoff constraints. By monotonicity in $s$ and completing the square at $s_u$,
+\[
+ 4m\le s_u^2-\operatorname{dist}(s_u,[1-d_u,1-d_l])^2-2t_l.
+\]
+Reject if negative. Bound $s-C_0$ below by $s_l-(2+d_u-t_u)t_u$, $H_0$ above by $(2-t_u)/(1-t_u)$ and $d-t$ above by $d_u-t_l$. Substitute these and the upper bound for $m$ in the two left-minus-right gaps. The resulting affine lower bounds in $k$ have endpoint values $x_0,x_1$ and $y_0,y_1$ at $0,1/2$. The first is nondecreasing. Discard if $x_0>0$ or $\min(y_0,y_1)>0$. When $x_0\le0<x_1$ and $y_1\le0<y_0$, discard also if $y_0x_1>x_0y_1$, since the intervals of nonpositivity are disjoint.
+
+Otherwise split a longest side, breaking ties in order $s,d,t$, at the midpoint rounded down in units $1/4096$, keeping both closed children. The exact integer implementation in \texttt{verification/harmonic.py} visits $250\,237$ boxes and excludes all $125\,119$ leaves without reaching an unresolved unit box. This contradicts \eqref{boxa}--\eqref{boxb} and proves Proposition~\ref{four}.\qed
+
+\begin{thebibliography}{99}
+\bibitem{Bridge} 1337isnot1337, \href{https://github.com/1337isnot1337/solved-conjectures/issues/1387}{Erd\H{o}s \#917(ii) --- the quarter bound for six-critical graphs}, public research discussion, 11--12 December 2026. See the \href{https://github.com/1337isnot1337/solved-conjectures/blob/8e733bbc3936d8374820cef069f4a1e4ca0ed49c/research/erdos-917-six-critical/PROOF.md}{rank argument at commit 8e733bb}.
+\bibitem{Dirac} G.~A. Dirac, \href{https://doi.org/10.1112/jlms/s1-27.1.85}{A property of 4-chromatic graphs and some remarks on critical graphs}, J. London Math. Soc. \textbf{27} (1952), 85--92.
+\bibitem{EP} T. Bloom (ed.), \href{https://www.erdosproblems.com/917}{Erd\H{o}s Problems, problem 917}, part (ii).
+\bibitem{GM} J. Gao and J. Ma, \href{https://arxiv.org/abs/2205.14556}{Tight bounds towards a conjecture of Gallai}, arXiv:2205.14556.
+\bibitem{Gu} Q. Gu, \href{https://hexagonmath.org/2612.00037v1}{Dense critical graphs and Erd\H{o}s Problem 917}, Hexagon 2612.00037v1 (2026).
+\bibitem{LMY} C. Luo, J. Ma and T. Yang, \href{https://arxiv.org/abs/2301.01656}{On the maximum number of edges in $k$-critical graphs}, Combin. Probab. Comput. \textbf{32} (2023), 900--911. \href{https://doi.org/10.1017/S0963548323000238}{Journal version}.
+\bibitem{Peg} W. Pegden, \href{https://arxiv.org/abs/1101.4417}{Critical graphs without triangles: an optimum density construction}, arXiv:1101.4417.
+\bibitem{Raz} A.~A. Razborov, \href{https://doi.org/10.2178/jsl/1203350785}{Flag algebras}, J. Symbolic Logic \textbf{72} (2007), 1239--1282.
+\bibitem{Wang} H. Wang, \href{https://arxiv.org/abs/2611.26330}{Equality in the clique bound for critical graphs}, arXiv:2611.26330.
+\bibitem{Yu} Y. Yu, \href{https://doi.org/10.5281/zenodo.24802080}{Erd\H{o}s problem \#917(ii): a $3/4$-exponent cross-defect bound for three linear parts in 6-critical graphs}, Zenodo, 3 December 2026.
+\end{thebibliography}
+\end{document}

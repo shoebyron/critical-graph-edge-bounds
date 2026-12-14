@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Edge bounds for five- and six-critical graphs from deletion colorings: verification programs and audit"
+type: software
+authors:
+  - name: "Excession"
+    website: "https://exsn.org"
+url: "https://exsn.org"
+license: MIT
+keywords:
+  - Erdős problem 917
+  - critical graphs
+  - chromatic number
+  - extremal graph theory
+  - graph coloring
+  - computer-assisted proof
+preferred-citation:
+  type: article
+  title: "Edge bounds for five- and six-critical graphs from deletion colorings"
+  authors:
+    - name: "Excession"
+  year: 2026
+  month: 12

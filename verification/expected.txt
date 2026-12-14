@@ -1,0 +1,11 @@
+A: pin patterns, degree identities and residual margins passed
+A: old implication fails at L = 1/504 and e(B)/n^2 = 1/168
+Historical quartic 4 75264000 35928000 10308000 894000 10440000
+Historical quartic 5 10440000 19986000 48492000 98712000 173664000
+B: 19 positive definite matrices, 32596 labeled graphs, 150 classes
+B: ordered maximum 9880500001/15000000000 at representative 31, linear cost 1411915560839/125000000000
+B: leading coefficient 9880500001/30000000000 with additive 16n
+B: five negative controls rejected for their specified reasons
+Four counts: continuous cover, 250237 nodes and 125119 leaves
+Four counts: negative control left a box unresolved as required
+PASS (finite arithmetic only)
